@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5LM3 Pasaporte - Unidad 3 Mi rutina</title><style>:root{--cover:#7b1e2e;--cover2:#5a1421;--gold:#e0b04a;--paper:#fbf5e6;--paper2:#f2e8d0;--ink:#2b2420;--soft:#6b5f55;--ok:#2e7d4f;--okbg:#e4f3ea;--ko:#c0392b;--kobg:#fbe7e4;--blue:#2a4d8f;--line:#d9ccb0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#e9dfc8;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+#app{max-width:760px;margin:0 auto;padding:12px 12px 40px}
+h2,h3{font-family:Georgia,"Times New Roman",serif;margin:.2em 0 .5em}
+h2{font-size:1.5rem}h3{font-size:1.15rem}
+p{margin:.4em 0}
+.small{font-size:.88rem;color:var(--soft)}
+.center{text-align:center}
+.cover{background:linear-gradient(160deg,var(--cover),var(--cover2));color:#fff;border-radius:16px;padding:22px 18px;text-align:center;border:3px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.25);margin-bottom:12px}
+.crest{font-size:2.2rem;color:var(--gold);line-height:1}
+.ctitle{font-family:Georgia,serif;font-size:1.7rem;font-weight:bold;letter-spacing:.04em;margin-top:4px}
+.csub{color:#f3d9a0;font-size:1rem;margin-top:2px}
+.cwho{margin-top:10px;background:rgba(255,255,255,.14);display:inline-block;padding:4px 14px;border-radius:99px;font-size:.95rem}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+label{display:block;margin:10px 0;font-weight:600;font-size:.95rem}
+input{font:inherit;width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;margin-top:4px;font-size:16px}
+input:focus{outline:none;border-color:var(--blue)}
+.ans{font-size:1.15rem}
+.err{color:var(--ko);font-weight:600;min-height:1.2em}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{font:inherit;font-weight:700;background:var(--cover);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;min-height:46px}
+.btn:hover{background:var(--cover2)}
+.btn.big{width:100%;font-size:1.1rem}
+.btn.ghost{background:#fff;color:var(--cover);border:2px solid var(--cover)}
+.btn.danger{background:var(--ko)}
+.link{background:none;border:0;color:var(--soft);font:inherit;cursor:pointer;padding:4px 0}
+.prog{display:flex;align-items:center;gap:10px}
+.prog span{white-space:nowrap;font-weight:700}
+.progbar{flex:1;height:14px;background:var(--paper2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.progbar.thin{height:8px;margin:4px 0 10px}
+.progbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#c98a1a);transition:width .3s}
+.grid{display:grid;gap:10px;margin-bottom:12px}
+.card{display:flex;align-items:center;gap:12px;text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;width:100%;min-height:78px}
+.card:hover{border-color:var(--cover)}
+.card.done{border-color:var(--ok);background:#f3faf5}
+.card.final{border-style:dashed}
+.card.locked{opacity:.55;cursor:not-allowed}
+.cemoji{font-size:2rem;flex:0 0 auto}
+.ctxt{flex:1;min-width:0}
+.ctxt b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+.ctxt small{display:block;color:var(--soft);font-size:.85rem}
+.ctxt em{display:block;font-style:normal;font-size:.82rem;color:var(--blue);font-weight:600;margin-top:2px}
+.stamp{flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.7rem;text-align:center}
+.stamp.off{border:2px dashed var(--line);color:var(--soft);font-size:.8rem}
+.stamp.on{border:3px double var(--cover);color:var(--cover);font-weight:800;letter-spacing:.06em;background:rgba(123,30,46,.06);animation:pop .5s ease-out}
+.stamp.on b{font-size:.62rem;font-weight:700}
+.stamp.big{width:110px;height:110px;margin:8px auto;font-size:1rem}
+.stamp.big b{font-size:.8rem}
+@keyframes pop{0%{transform:scale(2.4) rotate(-20deg);opacity:0}70%{transform:scale(.92)}100%{opacity:1}}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--soft);font-size:.95rem}
+.qcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.qtext{font-size:1.15rem;margin-bottom:12px}
+.ctx{background:#fff;border-left:4px solid var(--gold);padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:.95rem;line-height:1.5}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:48px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--kobg);border-color:var(--ko)}
+.opt:disabled{cursor:default}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.key{font:inherit;font-size:1.05rem;min-width:40px;height:40px;background:#fff;border:2px solid var(--line);border-radius:8px;cursor:pointer}
+.key:hover{border-color:var(--blue)}
+.hint{color:var(--blue);font-weight:600;margin-top:8px;min-height:1.2em;letter-spacing:.05em}
+.tilezone,.tilebank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:10px;min-height:56px}
+.tilezone{background:#fff;border:2px dashed var(--line);margin-bottom:10px}
+.tilebank{background:var(--paper2)}
+.tile{font:inherit;background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:42px}
+.tile.in{border-color:var(--blue)}
+.ph{color:var(--soft);font-size:.9rem;align-self:center}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:2px solid}
+.fb.good{background:var(--okbg);border-color:var(--ok)}
+.fb.bad{background:var(--kobg);border-color:var(--ko)}
+.corr{color:var(--ok)}
+.ex{margin-top:6px;font-size:.92rem;color:var(--soft)}
+.bigscore{font-family:Georgia,serif;font-size:2.4rem;font-weight:bold;margin:6px 0}
+.bigscore small{font-size:1rem}
+.bigscore.ok{color:var(--ok)}.bigscore.ko{color:var(--cover)}
+.msg{font-size:1.1rem}
+.rev{list-style:none;padding:0;margin:0}
+.rev li{padding:8px 0;border-bottom:1px solid var(--line)}
+.rev li:last-child{border:0}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;word-break:break-all;background:#fff;border:2px dashed var(--cover);border-radius:10px;padding:14px;text-align:center;font-weight:700;margin:10px 0;user-select:all}
+.foot{text-align:center;margin-top:18px}
+.foot a{color:var(--soft);font-size:.8rem;text-decoration:none}
+@media(max-width:480px){body{font-size:16px}.stamp{width:58px;height:58px}.ctitle{font-size:1.4rem}}
+@media print{body{background:#fff}.foot,.btn,.key{display:none}}
+
+.qhead .btn.small{min-height:38px;padding:6px 12px;font-size:.9rem}
+.qtitle{font-family:Georgia,serif;font-weight:bold;color:var(--cover);margin:6px 0 2px}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matchgrid button.m{display:block;width:100%;font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;min-height:46px}
+.matchgrid button.m.sel{box-shadow:0 0 0 3px var(--gold)}
+.m.pair.c0{background:#fde8e8;border-color:#d9534f}.m.pair.c1{background:#e6f0fd;border-color:#2a6fdb}
+.m.pair.c2{background:#e6f6ea;border-color:#2e9e57}.m.pair.c3{background:#fdf3d9;border-color:#d99a1a}
+.m.pair.c4{background:#efe6fb;border-color:#7b4fc7}.m.pair.c5{background:#e1f5f5;border-color:#1c9a9a}
+small{font-weight:400;color:var(--soft)}
+</style></head><body><div id="app"></div><noscript>Ce jeu a besoin de JavaScript.</noscript><script>
+/* ===== Aides de construction des questions ===== */
+var H = (function () {
+  function arr(a) { return [].concat(a); }
+  var PRN = ['yo', 'tú', 'él / ella / usted', 'nosotros / nosotras', 'vosotros / vosotras', 'ellos / ellas / ustedes'];
+  var END = {
+    ar: ['o', 'as', 'a', 'amos', 'áis', 'an'],
+    er: ['o', 'es', 'e', 'emos', 'éis', 'en'],
+    ir: ['o', 'es', 'e', 'imos', 'ís', 'en']
+  };
+  return {
+    /* réponse tapée */
+    T: function (q, a, o) { o = o || {}; return { t: 'typed', q: q, a: arr(a), conj: o.conj, optart: o.optart, strict: o.strict, ex: o.ex }; },
+    /* choix multiple : a = bonne réponse (texte) */
+    M: function (q, opts, a, ex) { return { t: 'mcq', q: q, opts: opts, a: a, ex: ex }; },
+    /* association : pairs = [[gauche, droite], …] ; k paires tirées au hasard à chaque essai */
+    X: function (q, pairs, k) { return { t: 'match', q: q, pairs: pairs, k: k || 4 }; },
+    /* mots à remettre dans l’ordre */
+    W: function (q, words, a, alt) { return { t: 'tiles', q: q, words: words, a: a, alt: alt || [] }; },
+    /* choix multiple dont les mauvaises réponses sont tirées d’une liste */
+    P: function (q, correct, pool, ex, n) {
+      var bad = pool.filter(function (x) { return x !== correct; });
+      for (var i = bad.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = bad[i]; bad[i] = bad[j]; bad[j] = t; }
+      return { t: 'mcq', q: q, opts: [correct].concat(bad.slice(0, (n || 4) - 1)), a: correct, ex: ex, dyn: true };
+    },
+    /* formes régulières */
+    reg: function (inf) {
+      var st = inf.slice(0, -2), e = END[inf.slice(-2)];
+      return e.map(function (x) { return st + x; });
+    },
+    /* conjugaison : une question par personne */
+    conj: function (inf, forms, extra) {
+      return forms.map(function (f, i) {
+        return { t: 'typed', q: 'Conjugue au présent : <b>' + PRN[i] + '</b> + <b>' + inf + '</b>' + (extra || ''), a: arr(f), conj: 1 };
+      });
+    },
+    flat: function (lists) { return [].concat.apply([], lists); }
+  };
+})();
+
+/* ===== DONNÉES : UNIDAD 3 — MI RUTINA ===== */
+var T = H.T, M = H.M, W = H.W, P = H.P, X = H.X;
+function hr(q, a, alt) { var l = [a].concat(alt || []); var all = []; l.forEach(function (x) { all.push(x); all.push(x.replace(/^(es|son) /i, '')); }); return T('Écris l’heure en lettres : <b>' + q + '</b>', all); }
+
+/* ---- 1. La hora ---- */
+var horaTyped = [
+  hr('1:00', 'es la una'), hr('2:30', 'son las dos y media'), hr('3:15', 'son las tres y cuarto'), hr('4:45', 'son las cinco menos cuarto', ['son las cuatro y cuarenta y cinco']),
+  hr('6:10', 'son las seis y diez'), hr('7:55', 'son las ocho menos cinco', ['son las siete y cincuenta y cinco']), hr('9:20', 'son las nueve y veinte'),
+  hr('10:40', 'son las once menos veinte', ['son las diez y cuarenta']), hr('8:05', 'son las ocho y cinco'), hr('11:30', 'son las once y media'),
+  hr('5:50', 'son las seis menos diez', ['son las cinco y cincuenta']), hr('12:00', 'son las doce', ['es mediodía', 'es medianoche']), hr('1:15', 'es la una y cuarto'), hr('2:45', 'son las tres menos cuarto', ['son las dos y cuarenta y cinco'])
+];
+var horaMcq = [
+  M('Comment dit-on « <b>Il est huit heures et demie</b> » ?', ['Son las ocho y media', 'Son las ocho menos media', 'Es la ocho y media', 'Son las nueve y media'], 'Son las ocho y media'),
+  M('Comment dit-on « <b>Il est une heure</b> » ?', ['Es la una', 'Son las una', 'Es las una', 'Son la una'], 'Es la una', 'Pour 1 h : <i>es la una</i> (singulier). À partir de 2 h : <i>son las…</i>'),
+  M('« <b>Son las siete menos cuarto</b> » = …', ['6 h 45', '7 h 15', '7 h 45', '6 h 15'], '6 h 45'),
+  M('« <b>Son las cuatro y cuarto</b> » = …', ['4 h 15', '3 h 45', '4 h 45', '5 h 15'], '4 h 15'),
+  M('Comment dit-on « <b>À quelle heure ?</b> » ?', ['¿A qué hora?', '¿Qué hora es?', '¿Cuándo hora?', '¿Cuántas horas?'], '¿A qué hora?'),
+  M('Comment dit-on « <b>À huit heures</b> » ?', ['A las ocho', 'A la ocho', 'En las ocho', 'Por las ocho'], 'A las ocho'),
+  M('« <b>Son las diez menos diez</b> » = …', ['9 h 50', '10 h 10', '9 h 10', '10 h 50'], '9 h 50'),
+  M('Quelle phrase est correcte ?', ['Son las doce y media', 'Es las doce y media', 'Son la doce y media', 'Es la doce y media'], 'Son las doce y media')
+];
+var horaTiles = [
+  W('Remets les mots dans l’ordre : <b>Il est trois heures et quart.</b>', ['las', 'Son', 'cuarto', 'tres', 'y'], 'Son las tres y cuarto'),
+  W('Remets les mots dans l’ordre : <b>Il est sept heures moins le quart.</b>', ['siete', 'menos', 'Son', 'las', 'cuarto'], 'Son las siete menos cuarto'),
+  W('Remets les mots dans l’ordre : <b>Je me lève à sept heures.</b>', ['a', 'Me', 'las', 'levanto', 'siete'], 'Me levanto a las siete', ['A las siete me levanto'])
+];
+
+/* ---- 2. Partes del día y tiempo ---- */
+var tiempoVoc = [
+  ['le matin', 'por la mañana'], ['à midi', 'al mediodía'], ['l’après-midi / en fin de journée', 'por la tarde'], ['le soir / la nuit', 'por la noche'], ['à minuit', 'a medianoche'],
+  ['la seconde', 'el segundo'], ['la minute', 'el minuto'], ['l’heure', 'la hora'], ['le jour', 'el día'], ['la semaine', 'la semana'], ['le mois', 'el mes'], ['l’année / un an', 'el año'], ['la saison', 'la estación']
+].map(function (f) { return T('En espagnol : <b>' + f[0] + '</b>', [f[1], f[1].replace(/^(el|la) /, '')]); });
+var tiempoPrep = [
+  T('Me levanto ___ las siete.', ['a']), T('Tengo clase ___ lunes a viernes.', ['de']), T('Trabajo desde las ocho ___ las cuatro.', ['hasta']),
+  T('Son las cinco ___ la tarde.', ['de']), T('Estudio ___ la noche.', ['por']), T('El sábado ___ la mañana juego al fútbol.', ['por']),
+  T('Trabajo ___ las ocho hasta las cuatro. (à partir de)', ['desde']), T('Voy al instituto ___ autobús.', ['en']), T('El lunes voy ___ Madrid.', ['a'])
+];
+var tiempoMcq = [
+  M('Sesenta minutos = …', ['una hora', 'un día', 'un segundo', 'una semana'], 'una hora'),
+  M('Doce meses = …', ['un año', 'una estación', 'una semana', 'un día'], 'un año'),
+  M('Siete días = …', ['una semana', 'un mes', 'un año', 'una hora'], 'una semana'),
+  M('Tres meses = …', ['una estación', 'un año', 'una semana', 'un día'], 'una estación'),
+  M('Comment dit-on « <b>à minuit</b> » ?', ['a medianoche', 'al mediodía', 'por la noche', 'por la mañana'], 'a medianoche'),
+  M('Comment dit-on « <b>le soir</b> » ?', ['por la noche', 'por la mañana', 'al mediodía', 'por la tarde'], 'por la noche'),
+  M('Quelle expression est correcte ?', ['Son las diez de la mañana', 'Son las diez por la mañana', 'Son las diez en la mañana', 'Son las diez a la mañana'], 'Son las diez de la mañana', 'Après une heure précise : <i>de la mañana / de la tarde / de la noche</i>.')
+];
+
+/* ---- 3. Mi rutina (vocabulaire) ---- */
+var RUT = [
+  ['se réveiller', 'despertarse'], ['se lever', 'levantarse'], ['se doucher', 'ducharse'], ['se brosser les dents', 'lavarse los dientes'], ['s’habiller', 'vestirse'],
+  ['déjeuner (le matin)', 'desayunar'], ['aller à l’école', 'ir al colegio'], ['manger (à midi)', 'comer'], ['rentrer à la maison', 'volver a casa'], ['faire ses devoirs', 'hacer los deberes'],
+  ['dîner / souper', 'cenar'], ['se coucher', 'acostarse'], ['dormir', 'dormir'], ['se coiffer', 'peinarse']
+];
+var rutVoc = RUT.map(function (f) { return T('En espagnol : <b>' + f[0] + '</b>', [f[1]]); });
+var rutContra = [
+  T('Le contraire de <b>acostarse</b> :', ['levantarse']), T('Le contraire de <b>abrir</b> :', ['cerrar']), T('Le contraire de <b>salir</b> :', ['entrar']),
+  T('Le contraire de <b>empezar</b> :', ['terminar', 'acabar']), T('Le contraire de <b>ir</b> :', ['volver', 'venir']), T('Le contraire de <b>despertarse</b> :', ['dormirse'])
+];
+var rutMcq = [
+  M('« <b>Marta se lava la cara</b> » signifie…', ['Marta se lave le visage', 'Marta lave le visage de sa mère', 'Marta lave la voiture', 'Marta se lave les mains'], 'Marta se lave le visage'),
+  M('Comment dit-on « <b>Je me brosse les dents</b> » ?', ['Me lavo los dientes', 'Lavo mis dientes', 'Me lavo mis dientes', 'Lavo los dientes'], 'Me lavo los dientes', 'Avec une partie du corps : l’article (<i>los</i>), pas « mis ».'),
+  M('Comment dit-on « <b>Je rentre à la maison</b> » ?', ['Vuelvo a casa', 'Voy de casa', 'Entro casa', 'Salgo a casa'], 'Vuelvo a casa'),
+  M('Comment dit-on « <b>Nous dînons à neuf heures</b> » ?', ['Cenamos a las nueve', 'Cenamos en las nueve', 'Cenamos las nueve', 'Cenamos de nueve'], 'Cenamos a las nueve'),
+  M('Quel verbe est pronominal ?', ['ducharse', 'desayunar', 'comer', 'cenar'], 'ducharse'),
+  M('Quelle phrase est correcte ?', ['Me levanto a las siete', 'Levanto me a las siete', 'Me levantas a las siete', 'Se levanto a las siete'], 'Me levanto a las siete')
+];
+var rutTrad = [
+  T('Traduis : <b>Je me lève à sept heures.</b>', ['me levanto a las siete', 'a las siete me levanto']), T('Traduis : <b>Elle se couche à dix heures.</b>', ['se acuesta a las diez', 'a las diez se acuesta']),
+  T('Traduis : <b>Nous dînons à neuf heures.</b>', ['cenamos a las nueve', 'a las nueve cenamos']), T('Traduis : <b>Tu fais tes devoirs.</b>', ['haces los deberes', 'tu haces los deberes']),
+  T('Traduis : <b>Ils rentrent à la maison.</b>', ['vuelven a casa', 'ellos vuelven a casa'])
+];
+
+/* ---- 4. Verbos pronominales (conjugaison) ---- */
+var pronConj = H.flat([
+  H.conj('levantarse', [['me levanto'], ['te levantas'], ['se levanta'], ['nos levantamos'], ['os levantáis'], ['se levantan']]),
+  H.conj('ducharse', [['me ducho'], ['te duchas'], ['se ducha'], ['nos duchamos'], ['os ducháis'], ['se duchan']]),
+  H.conj('peinarse', [['me peino'], ['te peinas'], ['se peina'], ['nos peinamos'], ['os peináis'], ['se peinan']])
+]);
+var pronIrr = H.flat([
+  H.conj('acostarse (o → ue)', [['me acuesto'], ['te acuestas'], ['se acuesta'], ['nos acostamos'], ['os acostáis'], ['se acuestan']]),
+  H.conj('vestirse (e → i)', [['me visto'], ['te vistes'], ['se viste'], ['nos vestimos'], ['os vestís'], ['se visten']])
+]);
+var pronCloze = [
+  T('Yo ___ a las siete. (levantarse)', ['me levanto']), T('Tú ___ muy tarde. (acostarse)', ['te acuestas']), T('Mi madre ___ rápido. (vestirse)', ['se viste']),
+  T('Nosotros ___ por la mañana. (ducharse)', ['nos duchamos']), T('Vosotros ___ pronto. (levantarse)', ['os levantáis']), T('Mis hermanos ___ a las diez. (acostarse)', ['se acuestan']),
+  T('Yo ___ en mi habitación. (vestirse)', ['me visto']), T('Los domingos ___ tarde. (levantarse, nosotros)', ['nos levantamos'])
+];
+var pronMcq = [
+  M('Quel pronom va avec <b>nosotros</b> ?', ['nos', 'me', 'se', 'os'], 'nos'),
+  M('Quel pronom va avec <b>vosotros</b> ?', ['os', 'nos', 'te', 'se'], 'os'),
+  M('Quel pronom va avec <b>ellos / ellas</b> ?', ['se', 'nos', 'os', 'me'], 'se'),
+  M('<b>Yo</b> (acostarse) → …', ['me acuesto', 'me acosto', 'te acuesto', 'se acuesto'], 'me acuesto', 'o → ue sauf pour nosotros et vosotros.'),
+  M('<b>Nosotros</b> (vestirse) → …', ['nos vestimos', 'nos vistimos', 'nos visten', 'nos vestís'], 'nos vestimos', 'Pas de changement e → i pour nosotros / vosotros.')
+];
+
+/* ---- 5. Las asignaturas ---- */
+var ASI = [
+  ['les mathématiques', 'las matemáticas'], ['l’espagnol', 'el español'], ['l’anglais', 'el inglés'], ['le français', 'el francés'], ['la chimie', 'la química'], ['la physique', 'la física'],
+  ['la biologie', 'la biología'], ['l’éducation physique', 'la educación física'], ['l’histoire', 'la historia'], ['la géographie', 'la geografía'], ['les sciences', 'las ciencias'],
+  ['la musique', 'la música'], ['le dessin / les arts', 'el arte'], ['l’informatique', 'la informática']
+];
+var asiVoc = ASI.map(function (f) { return T('En espagnol (avec l’article) : <b>' + f[0] + '</b>', [f[1]]); });
+var asiMatch = [X('Associe chaque matière à sa traduction', ASI, 5)];
+var asiCloze = [
+  T('Me ___ la música. (gustar)', ['gusta']), T('Me ___ las ciencias. (gustar)', ['gustan']), T('No me ___ el francés. (gustar)', ['gusta']), T('Mi asignatura ___ es la historia. (préférée)', ['favorita']),
+  T('Los lunes ___ geografía a las nueve. (tener, yo)', ['tengo']), T('La informática ___ muy interesante. (ser)', ['es']), T('Los martes ___ educación física a las diez. (tener, yo)', ['tengo']),
+  T('Las matemáticas ___ difíciles. (ser)', ['son'])
+];
+var asiMcq = [
+  M('Comment dit-on « <b>Ma matière préférée est l’histoire</b> » ?', ['Mi asignatura favorita es la historia', 'Mi asignatura favorito es la historia', 'Mi favorita asignatura son la historia', 'Mi asignatura favorita es el historia'], 'Mi asignatura favorita es la historia'),
+  M('Comment dit-on « <b>J’ai maths à huit heures et demie</b> » ?', ['Tengo matemáticas a las ocho y media', 'Soy matemáticas a las ocho y media', 'Tengo matemáticas en las ocho y media', 'Hay matemáticas las ocho y media'], 'Tengo matemáticas a las ocho y media'),
+  M('« <b>Me gustan las ciencias</b> » : pourquoi <i>gustan</i> ?', ['Car « las ciencias » est pluriel', 'Car « me » est pluriel', 'Car c’est une exception', 'Car c’est le passé'], 'Car « las ciencias » est pluriel', 'On accorde gustar avec ce qui plaît : <i>me gusta la música</i> / <i>me gustan las ciencias</i>.'),
+  M('Comment dit-on « <b>Je n’aime pas le français</b> » ?', ['No me gusta el francés', 'No gusto el francés', 'No me gusto el francés', 'Me no gusta el francés'], 'No me gusta el francés'),
+  M('Comment dit-on « <b>Les mathématiques sont difficiles</b> » ?', ['Las matemáticas son difíciles', 'Las matemáticas es difíciles', 'Las matemáticas están difíciles', 'Los matemáticas son difíciles'], 'Las matemáticas son difíciles')
+];
+
+/* ---- 6. Preposiciones de lugar ---- */
+var lugVoc = [
+  ['sur / au-dessus de', 'encima de', 'sobre'], ['sous', 'debajo de'], ['devant', 'delante de'], ['derrière', 'detrás de'], ['à côté de', 'al lado de'], ['entre', 'entre'], ['près de', 'cerca de'], ['loin de', 'lejos de'],
+  ['à droite de', 'a la derecha de'], ['à gauche de', 'a la izquierda de']
+].map(function (f) { return T('En espagnol : <b>' + f[0] + '</b>', f.slice(1)); });
+var lugCloze = [
+  T('El libro está ___ de la mesa. (sur)', ['encima', 'sobre']), T('La mochila está ___ de la silla. (sous)', ['debajo']), T('El perro está ___ de la puerta. (derrière)', ['detrás']),
+  T('El cine está ___ el banco y la farmacia.', ['entre']), T('Mi colegio está ___ de mi casa. (près)', ['cerca']), T('La estación está ___ del centro. (loin)', ['lejos']), T('El coche está ___ de la casa. (devant)', ['delante']),
+  T('La panadería está ___ la izquierda del banco.', ['a'])
+];
+var lugDel = [
+  T('El banco está al lado ___ colegio. (de + el)', ['del']), T('La panadería está delante ___ parque. (de + el)', ['del']), T('Voy ___ colegio en autobús. (a + el)', ['al']), T('Mi casa está lejos ___ centro. (de + el)', ['del']),
+  T('La biblioteca está cerca ___ la plaza.', ['de']), T('Vuelvo ___ la casa a las cinco.', ['a'])
+];
+var lugMcq = [
+  M('Comment dit-on « <b>Le banque est à côté de la pharmacie</b> » ?', ['El banco está al lado de la farmacia', 'El banco es al lado de la farmacia', 'El banco está lado la farmacia', 'El banco tiene al lado la farmacia'], 'El banco está al lado de la farmacia', 'Pour situer : <i>estar</i>.'),
+  M('« de + el » devient…', ['del', 'de el', 'al', 'dela'], 'del'),
+  M('« a + el » devient…', ['al', 'a el', 'del', 'ael'], 'al'),
+  M('Quel verbe sert à situer un lieu ?', ['estar', 'ser', 'tener', 'hacer'], 'estar'),
+  M('La panadería está a la izquierda del banco : la panadería est…', ['à gauche de la banque', 'à droite de la banque', 'devant la banque', 'derrière la banque'], 'à gauche de la banque')
+];
+
+/* ---- 7. Presente continuo ---- */
+var contGer = [
+  ['hablar', 'hablando'], ['comer', 'comiendo'], ['vivir', 'viviendo'], ['beber', 'bebiendo'], ['escribir', 'escribiendo'], ['dormir', 'durmiendo'], ['pedir', 'pidiendo'], ['leer', 'leyendo'],
+  ['trabajar', 'trabajando'], ['abrir', 'abriendo'], ['jugar', 'jugando'], ['cenar', 'cenando']
+].map(function (f) { return T('Gerundio de <b>' + f[0] + '</b> :', [f[1]]); });
+var contEstar = H.conj('estar', [['estoy'], ['estás'], ['está'], ['estamos'], ['estáis'], ['están']]);
+var contFrase = [
+  T('Juan ___ en el baño. (ducharse, présent continu)', ['se está duchando', 'está duchándose']), T('Mis tíos ___ a México. (viajar)', ['están viajando']), T('Los alumnos ___ con la profesora. (hablar)', ['están hablando']),
+  T('Ana ___ una carta. (escribir)', ['está escribiendo']), T('Nosotros ___ al perro. (pasear)', ['estamos paseando']), T('Yo ___ la ventana. (abrir)', ['estoy abriendo']), T('El bebé ___. (dormir)', ['está durmiendo']),
+  T('Tú ___ un libro. (leer)', ['estás leyendo'])
+];
+var contTrad = [
+  T('Traduis : <b>Je mange.</b> (en ce moment)', ['estoy comiendo']), T('Traduis : <b>Elle dort.</b> (en ce moment)', ['está durmiendo']), T('Traduis : <b>Nous lisons.</b> (en ce moment)', ['estamos leyendo']),
+  T('Traduis : <b>Ils se douchent.</b> (en ce moment)', ['se están duchando', 'están duchándose'])
+];
+var contMcq = [
+  M('Comment forme-t-on le présent continu ?', ['estar + gérondif', 'ser + gérondif', 'tener + gérondif', 'haber + participe'], 'estar + gérondif'),
+  M('Gérondif des verbes en <b>-ar</b> :', ['-ando', '-iendo', '-ado', '-endo'], '-ando'),
+  M('Gérondif des verbes en <b>-er</b> et <b>-ir</b> :', ['-iendo', '-ando', '-ido', '-ndo'], '-iendo'),
+  M('Gérondif de <b>leer</b> :', ['leyendo', 'leiendo', 'leendo', 'leyiendo'], 'leyendo', 'Entre deux voyelles, i → y.'),
+  M('Gérondif de <b>dormir</b> :', ['durmiendo', 'dormiendo', 'dormendo', 'duermiendo'], 'durmiendo', 'o → u.'),
+  M('« <b>Ahora estoy estudiando</b> » : que veut dire <i>ahora</i> ?', ['maintenant', 'demain', 'hier', 'toujours'], 'maintenant')
+];
+
+/* ---- 8. La siesta ---- */
+var TXT_SIESTA = '<b>¿Qué es la siesta?</b> En España y en muchos países de Latinoamérica, algunas personas descansan un rato después de comer. Normalmente duermen entre quince y treinta minutos, a veces en el sofá y no en la cama. Eso es la siesta. <b>¿Por qué es buena?</b> Después de comer sentimos sueño, sobre todo cuando hace calor. Una siesta corta da energía y ayuda a estar menos cansado por la tarde. Pero una siesta muy larga puede dificultar el sueño de la noche. <b>¿Realidad o leyenda?</b> Hoy, muchas personas trabajan sin pausa larga al mediodía y comen cerca de la oficina. Por eso, la siesta es más frecuente los fines de semana y en vacaciones, o en los pueblos pequeños y en verano.';
+function RS(q, opts, a) { var o = M(q, opts, a); o.ctx = TXT_SIESTA; return o; }
+var lectSiesta = [
+  RS('¿Qué es la siesta?', ['Un descanso después de comer', 'Una comida', 'Un deporte', 'Un tipo de cama'], 'Un descanso después de comer'),
+  RS('¿Cuánto dura normalmente una siesta?', ['Entre quince y treinta minutos', 'Dos horas', 'Toda la tarde', 'Cinco minutos'], 'Entre quince y treinta minutos'),
+  RS('¿Dónde duermen a veces la siesta?', ['En el sofá', 'En la cocina', 'En el coche', 'En la escuela'], 'En el sofá'),
+  RS('¿Cuándo sentimos más sueño?', ['Después de comer, sobre todo con calor', 'Por la mañana', 'Antes de cenar', 'Después de cenar'], 'Después de comer, sobre todo con calor'),
+  RS('¿Qué da una siesta corta?', ['Energía', 'Hambre', 'Calor', 'Frío'], 'Energía'),
+  RS('¿Cuándo es más frecuente la siesta hoy?', ['Los fines de semana y en vacaciones', 'Todos los días de trabajo', 'Solo en invierno', 'Nunca'], 'Los fines de semana y en vacaciones')
+];
+
+/* ---- 9. Lectura : Un día con Lucía (unidades 2 y 3) ---- */
+var TXT_LUCIA = '<b>Un día con Lucía</b><br>Me llamo Lucía, tengo quince años y vivo en Madrid con mi familia. Mi padre se llama Pablo y mi madre se llama Elena. Mi padre es alto y moreno, tiene el pelo corto y lleva gafas. Mi madre es rubia y delgada. Es muy simpática y trabajadora. Tengo un hermano pequeño, Mateo. Es más bajo que yo, pero es más rápido. Mi abuela Carmen vive cerca de nuestra casa: es la persona más divertida de la familia. Los lunes me levanto a las siete y cuarto. Me ducho, me visto y desayuno con mi hermano. Llevo unos vaqueros azules, una camiseta blanca y zapatillas de deporte. Me gusta mi ropa porque es cómoda. Voy al instituto a las ocho menos veinte. Mi asignatura favorita es la música, pero las matemáticas son muy difíciles. Los martes tengo educación física a las diez. A las tres vuelvo a casa y como con mi familia. Después, mi padre duerme la siesta en el sofá. Ahora mismo mi madre está leyendo, mi hermano está jugando a la consola y yo estoy haciendo los deberes. Por la tarde, a las seis, voy a la biblioteca, que está al lado del parque. El sábado voy de compras con mi abuela: ella compra un jersey de lana y yo una falda de algodón.';
+function RL(q, opts, a) { var o = M(q, opts, a); o.ctx = TXT_LUCIA; return o; }
+var lectLucia = [
+  RL('¿Dónde vive Lucía?', ['En Madrid', 'En Barcelona', 'En Sevilla', 'En Valencia'], 'En Madrid'),
+  RL('¿Cómo es el padre de Lucía?', ['Alto y moreno, con gafas', 'Bajo y rubio', 'Delgado y pelirrojo', 'Alto y calvo'], 'Alto y moreno, con gafas'),
+  RL('¿Cómo es la madre de Lucía?', ['Rubia, delgada y simpática', 'Morena y alta', 'Baja y tímida', 'Pelirroja y gorda'], 'Rubia, delgada y simpática'),
+  RL('¿Quién es Mateo?', ['El hermano pequeño de Lucía', 'El padre de Lucía', 'El primo de Lucía', 'El abuelo de Lucía'], 'El hermano pequeño de Lucía'),
+  RL('¿Quién es más rápido?', ['Mateo', 'Lucía', 'Pablo', 'Carmen'], 'Mateo'),
+  RL('¿Quién es la persona más divertida de la familia?', ['La abuela Carmen', 'La madre', 'Mateo', 'El padre'], 'La abuela Carmen'),
+  RL('¿A qué hora se levanta Lucía los lunes?', ['A las siete y cuarto', 'A las siete y media', 'A las ocho menos cuarto', 'A las seis'], 'A las siete y cuarto'),
+  RL('¿Qué lleva Lucía los lunes?', ['Vaqueros azules, camiseta blanca y zapatillas', 'Una falda y un jersey', 'Un vestido rojo', 'Un pantalón negro y una camisa'], 'Vaqueros azules, camiseta blanca y zapatillas'),
+  RL('¿A qué hora va Lucía al instituto?', ['A las ocho menos veinte', 'A las ocho y veinte', 'A las nueve menos veinte', 'A las siete y veinte'], 'A las ocho menos veinte'),
+  RL('¿Cuál es la asignatura favorita de Lucía?', ['La música', 'Las matemáticas', 'La educación física', 'La historia'], 'La música'),
+  RL('¿A qué hora tiene educación física los martes?', ['A las diez', 'A las nueve', 'A las once', 'A las doce'], 'A las diez'),
+  RL('¿Qué hace el padre después de comer?', ['Duerme la siesta', 'Hace los deberes', 'Lee un libro', 'Va a la biblioteca'], 'Duerme la siesta'),
+  RL('¿Qué está haciendo Lucía ahora mismo?', ['Haciendo los deberes', 'Leyendo', 'Jugando a la consola', 'Durmiendo'], 'Haciendo los deberes'),
+  RL('¿Dónde está la biblioteca?', ['Al lado del parque', 'Delante del instituto', 'Detrás de la casa', 'Lejos del centro'], 'Al lado del parque'),
+  RL('¿Qué compra la abuela el sábado?', ['Un jersey de lana', 'Una falda de algodón', 'Unos vaqueros', 'Zapatillas'], 'Un jersey de lana')
+];
+
+/* ---- Définition du jeu ---- */
+window.GAME = {
+  id: 'rutina', tag: 'RUTINA', title: 'PASAPORTE', sub: 'Unidad 3 · Mi rutina', classe: '5LM3',
+  nQ: 10, passPct: 75, finalN: 24, profPass: '5LM3prof',
+  modules: [
+    { id: 'hora', emoji: '🕐', title: '¿Qué hora es?', desc: 'Dire l’heure : es la una, son las… y cuarto, menos diez', groups: [{ n: 5, pool: horaTyped }, { n: 3, pool: horaMcq }, { n: 2, pool: horaTiles }] },
+    { id: 'tiempo', emoji: '📅', title: 'El tiempo', desc: 'Parties du jour, unités de temps, prépositions', groups: [{ n: 4, pool: tiempoVoc }, { n: 3, pool: tiempoPrep }, { n: 3, pool: tiempoMcq }] },
+    { id: 'rutina', emoji: '🌅', title: 'Mi rutina', desc: 'Levantarse, ducharse, cenar, acostarse…', groups: [{ n: 4, pool: rutVoc }, { n: 2, pool: rutContra }, { n: 2, pool: rutMcq }, { n: 2, pool: rutTrad }] },
+    { id: 'pronominales', emoji: '🔁', title: 'Los verbos pronominales', desc: 'me levanto, te acuestas, se viste…', groups: [{ n: 4, pool: pronConj }, { n: 2, pool: pronIrr }, { n: 2, pool: pronCloze }, { n: 2, pool: pronMcq }] },
+    { id: 'asignaturas', emoji: '🎒', title: 'Las asignaturas', desc: 'Les matières, mon horaire, me gusta / me gustan', groups: [{ n: 4, pool: asiVoc }, { n: 1, pool: asiMatch }, { n: 3, pool: asiCloze }, { n: 2, pool: asiMcq }] },
+    { id: 'lugar', emoji: '📍', title: 'Preposiciones de lugar', desc: 'Encima, debajo, al lado de, del, al…', groups: [{ n: 4, pool: lugVoc }, { n: 3, pool: lugCloze }, { n: 1, pool: lugDel }, { n: 2, pool: lugMcq }] },
+    { id: 'continuo', emoji: '🎬', title: 'El presente continuo', desc: 'Estar + gerundio : estoy comiendo…', groups: [{ n: 3, pool: contGer }, { n: 2, pool: contEstar }, { n: 3, pool: contFrase }, { n: 1, pool: contTrad }, { n: 1, pool: contMcq }] },
+    { id: 'siesta', emoji: '😴', title: 'Lectura: la siesta', desc: 'Compréhension du texte sur la siesta', noShuffle: true, groups: [{ n: 6, pool: lectSiesta }] },
+    { id: 'lectura', emoji: '📖', title: 'Lectura: un día con Lucía', desc: 'Compréhension du texte de Lucía (unidades 2 y 3)', noShuffle: true, groups: [{ n: 10, pool: lectLucia }] }
+  ]
+};
+
+/* ===== MOTEUR PASAPORTE (commun aux jeux 5LM3) ===== */
+(function () {
+  'use strict';
+  var G = window.GAME;
+  var app = document.getElementById('app');
+  var KEY = 'pasaporte5lm3_' + G.id;
+  var PASS = G.profPass || '5LM3prof';
+  var SALT = 'arlon5lm3';
+  var S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false };
+  var Q = null;          // session de quiz en cours
+  var ACCENTS = ['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü', '¿', '¡'];
+
+  /* ---------- stockage protégé ---------- */
+  function load() {
+    try {
+      var r = window.localStorage.getItem(KEY);
+      if (r) {
+        var o = JSON.parse(r);
+        if (o && typeof o === 'object') {
+          S.prenom = o.prenom || '';
+          S.classe = o.classe || S.classe;
+          S.mods = o.mods || {};
+          S.started = !!(o.started || o.prenom);
+        }
+      }
+    } catch (e) { /* stockage bloqué : on continue sans sauvegarde */ }
+  }
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ prenom: S.prenom, classe: S.classe, mods: S.mods, started: S.started }));
+    } catch (e) { }
+  }
+
+  /* ---------- utilitaires ---------- */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function shuffle(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function sample(a, n) { return shuffle(a).slice(0, Math.min(n, a.length)); }
+  function clone(o) { var c = {}; for (var k in o) { c[k] = o[k]; } return c; }
+  function modById(id) { for (var i = 0; i < G.modules.length; i++) { if (G.modules[i].id === id) return G.modules[i]; } return null; }
+  function pct(n) { return Math.round(n * 100); }
+  function modN(m) { var t = 0; (m.groups || []).forEach(function (g) { t += g.n; }); return t; }
+
+  /* ---------- normalisation : accents et majuscules tolérés, ñ jamais ---------- */
+  function cleanBase(s) {
+    s = String(s).normalize('NFC').toLowerCase();
+    s = s.replace(/[¿?¡!.,;:"“”«»()\/]/g, ' ').replace(/\s+/g, ' ').trim();
+    return s;
+  }
+  function norm(s) {
+    s = cleanBase(s).replace(/ñ/g, '\u0001').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\u0001/g, 'ñ');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  var PRON = ['yo', 'tu', 'el', 'ella', 'usted', 'nosotros', 'nosotras', 'vosotros', 'vosotras', 'ellos', 'ellas', 'ustedes'];
+  var ART = ['el', 'la', 'los', 'las', 'un', 'una'];
+  function stripLead(s, list) {
+    var t = s.split(' ');
+    while (t.length > 1 && list.indexOf(norm(t[0])) !== -1) { t.shift(); }
+    return t.join(' ');
+  }
+
+  /* ---------- correction ---------- */
+  function checkTyped(q, raw) {
+    var b = cleanBase(raw);
+    if (q.conj) b = stripLead(b, PRON);
+    if (q.optart) b = stripLead(b, ART);
+    var n = norm(b);
+    if (!n) return { ok: false };
+    if (q.strict) {
+      var accentOnly = false;
+      for (var k = 0; k < q.a.length; k++) {
+        var sb = cleanBase(q.a[k]);
+        if (sb === b) return { ok: true, note: '' };
+        if (norm(sb) === n) accentOnly = true;
+      }
+      return accentOnly ? { ok: false, accent: true } : { ok: false };
+    }
+    for (var i = 0; i < q.a.length; i++) {
+      var ab = cleanBase(q.a[i]);
+      if (norm(ab) === n) {
+        var note = '';
+        if (ab !== b && !(q.conj && ab === cleanBase(raw))) { note = q.a[i]; }
+        return { ok: true, note: note };
+      }
+    }
+    return { ok: false };
+  }
+  function checkTiles(q, words) {
+    var n = norm(words.join(' '));
+    var all = [q.a].concat(q.alt || []);
+    for (var i = 0; i < all.length; i++) { if (norm(all[i]) === n) return true; }
+    return false;
+  }
+
+  /* ---------- construction des questions ---------- */
+  function poolsOf(m) {
+    var out = [];
+    (m.groups || []).forEach(function (g) { out = out.concat(g.pool); });
+    return out;
+  }
+  function buildModule(m) {
+    var qs = [];
+    m.groups.forEach(function (g) {
+      qs = qs.concat(sample(g.pool, g.n).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return m.noShuffle ? qs : shuffle(qs);
+  }
+  function buildFinal() {
+    var per = Math.ceil(G.finalN / G.modules.length), qs = [];
+    G.modules.forEach(function (m) {
+      qs = qs.concat(sample(poolsOf(m), per).map(function (q) { var c = clone(q); c.mod = m.id; return c; }));
+    });
+    return shuffle(qs).slice(0, G.finalN);
+  }
+
+  /* ---------- code résultat ---------- */
+  function hash(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+    h = Math.abs(h ^ 0x5bd1e995);
+    return ('0000' + h.toString(36).toUpperCase()).slice(-4);
+  }
+  function asciiName(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]/g, '').toUpperCase() || 'ANON';
+  }
+  function stampedCount() {
+    var c = 0;
+    G.modules.forEach(function (m) { if (S.mods[m.id] && S.mods[m.id].stamped) c++; });
+    return c;
+  }
+  function allStamped() { return stampedCount() === G.modules.length; }
+  function makeCode() {
+    var bits = '', sum = 0, cnt = 0, i;
+    for (i = 0; i < G.modules.length; i++) {
+      var r = S.mods[G.modules[i].id];
+      if (r && r.stamped) { bits += '1'; sum += r.best; cnt++; } else { bits += '0'; }
+    }
+    var f = S.mods.final;
+    if (f && f.stamped) { bits += '1'; sum += f.best; cnt++; } else { bits += '0'; }
+    var hex = parseInt(bits, 2).toString(16).toUpperCase();
+    var avg = cnt ? Math.round(sum / cnt) : 0;
+    var d = new Date();
+    var ddmm = ('0' + d.getDate()).slice(-2) + ('0' + (d.getMonth() + 1)).slice(-2);
+    var parts = [asciiName(S.prenom), asciiName(S.classe), G.tag, hex, String(avg), ddmm];
+    return parts.join('-') + '-' + hash(parts.join('|') + SALT);
+  }
+  function decodeCode(code) {
+    var p = String(code).trim().toUpperCase().split('-');
+    if (p.length !== 7) return null;
+    var chk = p[6], parts = p.slice(0, 6);
+    var valid = hash(parts.join('|') + SALT) === chk;
+    var n = G.modules.length + 1;
+    var bits = ('00000000000000' + parseInt(parts[3], 16).toString(2)).slice(-n);
+    return { prenom: parts[0], classe: parts[1], tag: parts[2], bits: bits, avg: parts[4], date: parts[5], valid: valid };
+  }
+
+  /* ---------- écrans ---------- */
+  function setScreen(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+
+  function cover(sub) {
+    return '<div class="cover"><div class="crest">★</div><div class="ctitle">' + esc(G.title) + '</div>' +
+      '<div class="csub">' + esc(G.sub) + '</div>' + (sub ? '<div class="cwho">' + sub + '</div>' : '') + '</div>';
+  }
+
+  function screenWelcome() {
+    setScreen(cover('') +
+      '<div class="panel"><h2>¡Bienvenido/a!</h2>' +
+      '<p>Ce pasaporte te permet de réviser l’unité. Chaque thème réussi à <b>' + G.passPct + ' %</b> te donne un tampon. ' +
+      'Tu peux recommencer autant de fois que tu veux, il n’y a aucune pression. Le but : <b>progresser</b>.</p>' +
+      '<label>Ton prénom <small>(facultatif)</small><input id="inPrenom" maxlength="30" autocomplete="off" value="' + esc(S.prenom) + '"></label>' +
+      '<label>Ta classe <small>(facultatif)</small><input id="inClasse" maxlength="10" autocomplete="off" value="' + esc(S.classe) + '"></label>' +
+      '<button class="btn big" id="btnStart">Entrar ▶</button></div>' + footer());
+    document.getElementById('btnStart').onclick = function () {
+      S.prenom = document.getElementById('inPrenom').value.trim();
+      S.classe = document.getElementById('inClasse').value.trim() || '5LM3';
+      S.started = true; save(); screenMenu();
+    };
+    bindFooter();
+  }
+
+  function footer() {
+    return '<div class="foot"><a href="#" id="lnkProf">🔒 Prof</a></div>';
+  }
+  function bindFooter() {
+    var l = document.getElementById('lnkProf');
+    if (l) l.onclick = function (e) { e.preventDefault(); screenProfLogin(); };
+  }
+
+  function stampHTML(m, r, idx) {
+    var rot = [-8, 6, -4, 9, -10, 5, -6, 8, -3, 7, -9][idx % 11];
+    if (r && r.stamped) {
+      return '<div class="stamp on" style="transform:rotate(' + rot + 'deg)"><span>VISADO</span><b>' + esc(r.date || '') + '</b></div>';
+    }
+    return '<div class="stamp off"><span>' + (r && r.tries ? pct(r.last / 100) + ' %' : '·') + '</span></div>';
+  }
+
+  function screenMenu() {
+    var n = stampedCount(), tot = G.modules.length, html = '';
+    html += cover('Clase ' + esc(S.classe));
+    html += '<div class="panel"><div class="prog"><div class="progbar"><i style="width:' + pct(n / tot) + '%"></i></div>' +
+      '<span>' + n + ' / ' + tot + ' tampons</span></div>' +
+      '<p class="small">Choisis un thème. Il faut <b>' + G.passPct + ' % de bonnes réponses</b> pour obtenir le tampon.</p></div>';
+    html += '<div class="grid">';
+    G.modules.forEach(function (m, i) {
+      var r = S.mods[m.id];
+      html += '<button class="card' + (r && r.stamped ? ' done' : '') + '" data-id="' + m.id + '">' +
+        '<div class="cemoji">' + m.emoji + '</div><div class="ctxt"><b>' + esc(m.title) + '</b><small>' + esc(m.desc) + ' · ' + modN(m) + ' questions</small>' +
+        (r && r.tries ? '<em>Meilleur score : ' + r.best + ' %</em>' : '') + '</div>' + stampHTML(m, r, i) + '</button>';
+    });
+    var fr = S.mods.final, locked = !allStamped();
+    html += '<button class="card final' + (locked ? ' locked' : '') + (fr && fr.stamped ? ' done' : '') + '" data-id="final">' +
+      '<div class="cemoji">🛂</div><div class="ctxt"><b>Control final</b><small>' +
+      (locked ? 'Se débloque quand tu as tous les tampons.' : G.finalN + ' questions mélangées de toute l’unité') + '</small>' +
+      (fr && fr.tries ? '<em>Meilleur score : ' + fr.best + ' %</em>' : '') + '</div>' + stampHTML(null, fr, 10) + '</button>';
+    html += '</div>';
+    html += '<div class="panel row"><button class="btn" id="btnCode">📋 Mon code résultat</button>' +
+      '<button class="btn ghost" id="btnWho">Tout recommencer à zéro</button></div>' + footer();
+    setScreen(html);
+    var cards = app.querySelectorAll('.card');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].onclick = function () {
+        var id = this.getAttribute('data-id');
+        if (id === 'final' && !allStamped()) { return; }
+        startQuiz(id);
+      };
+    }
+    document.getElementById('btnCode').onclick = screenCode;
+    var bw = document.getElementById('btnWho');
+    bw.onclick = function () {
+      if (bw.getAttribute('data-sure') !== '1') {
+        bw.setAttribute('data-sure', '1'); bw.textContent = 'Sûr(e) ? Les tampons seront effacés';
+        bw.className = 'btn danger';
+        return;
+      }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+    bindFooter();
+  }
+
+  function screenCode() {
+    var code = makeCode();
+    setScreen(cover('Clase ' + esc(S.classe)) +
+      '<div class="panel"><h2>Mon code résultat</h2>' +
+      '<p>Recopie ce code et donne-le à ton professeur (ajoute ton prénom si tu ne l’as pas écrit au début) : il montre où tu en es (' + stampedCount() + ' / ' + G.modules.length + ' tampons' +
+      ((S.mods.final && S.mods.final.stamped) ? ' + Control final' : '') + ').</p>' +
+      '<div class="code" id="codeBox">' + esc(code) + '</div>' +
+      '<div class="row"><button class="btn" id="btnCopy">Copier</button><button class="btn ghost" id="btnBack">🏠 Menú principal</button></div>' +
+      '<p class="small">Le code change quand tu gagnes de nouveaux tampons : génère-le à nouveau quand tu as fini.</p></div>');
+    document.getElementById('btnBack').onclick = screenMenu;
+    document.getElementById('btnCopy').onclick = function () {
+      var b = this;
+      try {
+        navigator.clipboard.writeText(code).then(function () { b.textContent = '¡Copiado! ✓'; }, function () { b.textContent = 'Sélectionne et copie à la main'; });
+      } catch (e) { b.textContent = 'Sélectionne et copie à la main'; }
+    };
+  }
+
+  /* ---------- quiz ---------- */
+  function startQuiz(id) {
+    var isFinal = id === 'final', m = isFinal ? null : modById(id);
+    Q = {
+      id: id, isFinal: isFinal,
+      title: isFinal ? 'Control final' : m.title,
+      list: isFinal ? buildFinal() : buildModule(m),
+      i: 0, ok: 0, log: [], answered: false
+    };
+    renderQ();
+  }
+
+  function renderQ() {
+    var q = Q.list[Q.i], N = Q.list.length, html = '';
+    Q.answered = false;
+    html += '<div class="qhead"><button class="btn ghost small" id="btnQuit">🏠 Menú principal</button><span>' + (Q.i + 1) + ' / ' + N + '</span></div>';
+    html += '<div class="qtitle">' + esc(Q.title) + '</div>';
+    html += '<div class="progbar thin"><i style="width:' + pct(Q.i / N) + '%"></i></div>';
+    html += '<div class="qcard">';
+    if (q.ctx) { html += '<div class="ctx">' + q.ctx + '</div>'; }
+    html += '<div class="qtext">' + q.q + '</div>';
+    if (q.t === 'typed') {
+      html += '<input id="ans" class="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Escribe aquí…">' +
+        '<div class="keys">' + ACCENTS.map(function (c) { return '<button class="key" data-c="' + c + '">' + c + '</button>'; }).join('') + '</div>' +
+        '<div class="row"><button class="btn ghost" id="btnHint">💡 Indice</button><button class="btn" id="btnOk">Validar</button></div><div id="hint" class="hint"></div>';
+    } else if (q.t === 'mcq') {
+      q.shown = shuffle(q.opts);
+      html += '<div class="opts">' + q.shown.map(function (o, k) { return '<button class="opt" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    } else if (q.t === 'tiles') {
+      q.placed = [];
+      html += '<div class="tilezone" id="tz"></div><div class="tilebank" id="tb"></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    else if (q.t === 'match') {
+      q.sel = sample(q.pairs, q.k || 4);
+      q.rights = shuffle(q.sel.map(function (p) { return p[1]; }));
+      html += '<div class="matchgrid"><div id="ml"></div><div id="mr"></div></div>' +
+        '<div class="row"><button class="btn ghost" id="btnClr">Borrar</button><button class="btn" id="btnOk">Validar</button></div>';
+    }
+    html += '<div id="fb"></div></div>';
+    html += '<div class="row"><button class="link" id="btnQuit2">← Volver al menú principal</button></div>';
+    setScreen(html);
+    document.getElementById('btnQuit').onclick = function () { screenMenu(); };
+    document.getElementById('btnQuit2').onclick = function () { screenMenu(); };
+    if (q.t === 'typed') bindTyped(q);
+    else if (q.t === 'mcq') bindMcq(q);
+    else if (q.t === 'match') bindMatch(q);
+    else bindTiles(q);
+  }
+
+  function bindTyped(q) {
+    var inp = document.getElementById('ans');
+    inp.focus();
+    var keys = app.querySelectorAll('.key');
+    for (var i = 0; i < keys.length; i++) {
+      keys[i].onmousedown = function (e) { e.preventDefault(); };
+      keys[i].onclick = function () {
+        if (Q.answered) return;
+        var c = this.getAttribute('data-c'), s = inp.selectionStart || inp.value.length, e = inp.selectionEnd || s;
+        inp.value = inp.value.slice(0, s) + c + inp.value.slice(e);
+        inp.focus(); try { inp.setSelectionRange(s + 1, s + 1); } catch (x) { }
+      };
+    }
+    document.getElementById('btnHint').onclick = function () {
+      var a = q.a[0], h = a.charAt(0);
+      for (var k = 1; k < a.length; k++) { h += a.charAt(k) === ' ' ? ' ' : (/[a-zA-ZáéíóúüñÁÉÍÓÚÑ]/.test(a.charAt(k)) ? ' _' : a.charAt(k)); }
+      document.getElementById('hint').textContent = 'Commence par « ' + a.charAt(0) + ' » · ' + h;
+    };
+    var go = function () {
+      if (Q.answered) return;
+      var v = inp.value;
+      if (!v.trim()) { inp.focus(); return; }
+      var r = checkTyped(q, v);
+      inp.disabled = true;
+      feedback(q, r.ok, v, r.accent ? 'Presque ! Ici l’<b>accent écrit est obligatoire</b>.' : r.note);
+    };
+    document.getElementById('btnOk').onclick = go;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  }
+
+  function bindMcq(q) {
+    var bs = app.querySelectorAll('.opt');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].onclick = function () {
+        if (Q.answered) return;
+        var k = +this.getAttribute('data-k'), pick = q.shown[k], ok = pick === q.a;
+        for (var j = 0; j < bs.length; j++) {
+          bs[j].disabled = true;
+          if (q.shown[j] === q.a) bs[j].className = 'opt right';
+        }
+        if (!ok) this.className = 'opt wrong';
+        feedback(q, ok, pick, '');
+      };
+    }
+  }
+
+  function bindTiles(q) {
+    var bank = shuffle(q.words.map(function (w, i) { return { w: w, i: i }; }));
+    var placed = [];
+    function draw() {
+      var tz = document.getElementById('tz'), tb = document.getElementById('tb');
+      tz.innerHTML = placed.length ? placed.map(function (o, k) { return '<button class="tile in" data-p="' + k + '">' + esc(o.w) + '</button>'; }).join('') : '<span class="ph">Toca las palabras en orden…</span>';
+      tb.innerHTML = bank.map(function (o, k) { return '<button class="tile" data-b="' + k + '">' + esc(o.w) + '</button>'; }).join('');
+      if (Q.answered) return;
+      var t1 = tz.querySelectorAll('.tile'), t2 = tb.querySelectorAll('.tile'), k;
+      for (k = 0; k < t1.length; k++) {
+        t1[k].onclick = function () { var p = +this.getAttribute('data-p'); bank.push(placed.splice(p, 1)[0]); draw(); };
+      }
+      for (k = 0; k < t2.length; k++) {
+        t2[k].onclick = function () { var b = +this.getAttribute('data-b'); placed.push(bank.splice(b, 1)[0]); draw(); };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; bank = bank.concat(placed); placed = []; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered || !placed.length) return;
+      var words = placed.map(function (o) { return o.w; });
+      feedback(q, checkTiles(q, words), words.join(' '), '');
+    };
+  }
+
+  function bindMatch(q) {
+    var n = q.sel.length, map = [], selL = null, i;
+    for (i = 0; i < n; i++) map.push(-1);
+    function draw() {
+      var ml = document.getElementById('ml'), mr = document.getElementById('mr'), h1 = '', h2 = '', j;
+      for (i = 0; i < n; i++) {
+        var cl = 'm c' + i + (selL === i ? ' sel' : '') + (map[i] !== -1 ? ' pair' : '');
+        h1 += '<button class="' + cl + '" data-l="' + i + '">' + esc(q.sel[i][0]) + '</button>';
+      }
+      for (j = 0; j < n; j++) {
+        var owner = map.indexOf(j), c2 = 'm' + (owner !== -1 ? ' pair c' + owner : '');
+        h2 += '<button class="' + c2 + '" data-r="' + j + '">' + esc(q.rights[j]) + '</button>';
+      }
+      ml.innerHTML = h1; mr.innerHTML = h2;
+      if (Q.answered) return;
+      var bl = ml.querySelectorAll('button'), br = mr.querySelectorAll('button'), k;
+      for (k = 0; k < bl.length; k++) {
+        bl[k].onclick = function () {
+          var x = +this.getAttribute('data-l');
+          if (map[x] !== -1) { map[x] = -1; selL = x; } else { selL = x; }
+          draw();
+        };
+      }
+      for (k = 0; k < br.length; k++) {
+        br[k].onclick = function () {
+          var y = +this.getAttribute('data-r'), o = map.indexOf(y);
+          if (selL === null) { if (o !== -1) { map[o] = -1; } draw(); return; }
+          if (o !== -1) map[o] = -1;
+          map[selL] = y; selL = null; draw();
+        };
+      }
+    }
+    draw();
+    document.getElementById('btnClr').onclick = function () { if (Q.answered) return; for (i = 0; i < n; i++) map[i] = -1; selL = null; draw(); };
+    document.getElementById('btnOk').onclick = function () {
+      if (Q.answered) return;
+      if (map.indexOf(-1) !== -1) { return; }
+      var ok = true, given = [];
+      for (i = 0; i < n; i++) {
+        if (q.rights[map[i]] !== q.sel[i][1]) ok = false;
+        given.push(q.sel[i][0] + ' → ' + q.rights[map[i]]);
+      }
+      q.a = q.sel.map(function (p) { return p[0] + ' → ' + p[1]; }).join(' · ');
+      Q.answered = false;
+      feedback(q, ok, given.join(' · '), '');
+    };
+  }
+
+  var GOOD = ['¡Muy bien!', '¡Perfecto!', '¡Genial!', '¡Eso es!', '¡Excelente!'];
+  var BAD = ['Casi… ¡ánimo!', 'No pasa nada.', 'Mira la corrección.', 'Sigue así, ¡tú puedes!'];
+  function feedback(q, ok, given, note) {
+    Q.answered = true;
+    if (ok) Q.ok++;
+    var shown = q.a instanceof Array ? q.a.slice(0, 2).join(' / ') : q.a;
+    Q.log.push({ q: q.q, ok: ok, shown: shown, given: given });
+    var fb = document.getElementById('fb'), h = '';
+    h += '<div class="fb ' + (ok ? 'good' : 'bad') + '"><b>' + (ok ? '✓ ' + GOOD[Math.floor(Math.random() * GOOD.length)] : '✗ ' + BAD[Math.floor(Math.random() * BAD.length)]) + '</b>';
+    if (!ok) h += '<div>Respuesta correcta : <b class="corr">' + esc(shown) + '</b></div>';
+    if (!ok && note) h += '<div class="small">' + note + '</div>';
+    if (ok && note) h += '<div class="small">Attention à l’orthographe : <b>' + esc(note) + '</b></div>';
+    if (q.ex) h += '<div class="ex">' + q.ex + '</div>';
+    h += '</div><div class="row"><button class="btn big" id="btnNext">' + (Q.i + 1 < Q.list.length ? 'Siguiente ▶' : 'Ver resultado ▶') + '</button></div>';
+    fb.innerHTML = h;
+    var nb = document.getElementById('btnNext');
+    nb.onclick = function () { if (Q.i + 1 < Q.list.length) { Q.i++; renderQ(); } else { screenResult(); } };
+    nb.focus();
+  }
+
+  function screenResult() {
+    var N = Q.list.length, p = Q.ok / N, score = pct(p);
+    var passed = score >= G.passPct, rec = S.mods[Q.id] || { best: 0, stamped: false, tries: 0, last: 0 };
+    var first = passed && !rec.stamped;
+    rec.tries++; rec.last = score; if (score > rec.best) rec.best = score;
+    if (passed && !rec.stamped) { rec.stamped = true; var d = new Date(); rec.date = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
+    S.mods[Q.id] = rec; save();
+    var msg = score >= 90 ? '¡Excelente! Dominas este tema.' : passed ? '¡Muy bien! Tema validado.' : score >= 50 ? 'Casi lo tienes. Mira tus errores y vuelve a intentarlo.' : 'No pasa nada : esto es aprender. Relee la corrección y reintenta.';
+    var html = '<div class="panel center"><h2>' + esc(Q.title) + '</h2>';
+    html += '<div class="bigscore ' + (passed ? 'ok' : 'ko') + '">' + Q.ok + ' / ' + N + ' <small>(' + score + ' %)</small></div>';
+    if (passed) html += '<div class="stamp on big" style="transform:rotate(-7deg)"><span>VISADO</span><b>' + esc(rec.date) + '</b></div>';
+    html += '<p class="msg">' + msg + '</p>';
+    if (first) html += '<p class="small">🎉 Nouveau tampon dans ton pasaporte !</p>';
+    if (Q.isFinal && passed) html += '<p class="msg"><b>🏆 ¡Pasaporte completo! Génère ton code résultat et montre-le à ton professeur.</b></p>';
+    html += '</div>';
+    var wrong = Q.log.filter(function (l) { return !l.ok; });
+    if (wrong.length) {
+      html += '<div class="panel"><h3>À revoir</h3><ul class="rev">' + wrong.map(function (l) {
+        return '<li><div>' + l.q + '</div><div class="small">Tu as écrit : <i>' + esc(l.given) + '</i></div><div>→ <b class="corr">' + esc(l.shown) + '</b></div></li>';
+      }).join('') + '</ul></div>';
+    }
+    html += '<div class="panel row"><button class="btn" id="btnAgain">↻ Reintentar</button><button class="btn ghost" id="btnMenu">Menú</button><button class="btn ghost" id="btnCode2">Código</button></div>';
+    setScreen(html);
+    var id = Q.id;
+    document.getElementById('btnAgain').onclick = function () { startQuiz(id); };
+    document.getElementById('btnMenu').onclick = screenMenu;
+    document.getElementById('btnCode2').onclick = screenCode;
+  }
+
+  /* ---------- zone prof ---------- */
+  function screenProfLogin() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><label>Mot de passe<input id="pw" type="password" autocomplete="off"></label><div id="pwErr" class="err"></div>' +
+      '<div class="row"><button class="btn" id="pwGo">Entrer</button><button class="btn ghost" id="pwBack">← Volver</button></div></div>');
+    var go = function () {
+      if (document.getElementById('pw').value === PASS) { screenProf(); }
+      else { document.getElementById('pwErr').textContent = 'Mot de passe incorrect.'; }
+    };
+    document.getElementById('pwGo').onclick = go;
+    document.getElementById('pw').onkeydown = function (e) { if (e.key === 'Enter') go(); };
+    document.getElementById('pwBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+  }
+  function screenProf() {
+    setScreen(cover('Zone professeur') + '<div class="panel"><h2>Vérifier un code élève</h2>' +
+      '<input id="cin" class="ans" placeholder="PRENOM-5LM3-' + G.tag + '-…" autocomplete="off">' +
+      '<div class="row"><button class="btn" id="cGo">Vérifier</button></div><div id="cOut"></div></div>' +
+      '<div class="panel"><h3>Cet appareil</h3><p class="small">Tampons enregistrés ici pour <b>' + esc(S.prenom || '(sans nom)') + '</b> : ' + stampedCount() + ' / ' + G.modules.length + '.</p>' +
+      '<div class="row"><button class="btn danger" id="cReset">Effacer toutes les données de cet appareil</button><button class="btn ghost" id="cBack">← Volver</button></div></div>');
+    document.getElementById('cGo').onclick = function () {
+      var d = decodeCode(document.getElementById('cin').value), out = document.getElementById('cOut');
+      if (!d) { out.innerHTML = '<div class="fb bad">Format de code non reconnu.</div>'; return; }
+      var list = G.modules.map(function (m, i) { return '<li>' + (d.bits.charAt(i) === '1' ? '✅' : '⬜') + ' ' + esc(m.title) + '</li>'; });
+      list.push('<li>' + (d.bits.charAt(G.modules.length) === '1' ? '✅' : '⬜') + ' Control final</li>');
+      out.innerHTML = '<div class="fb ' + (d.valid ? 'good' : 'bad') + '"><b>' + (d.valid ? '✓ Code valide' : '✗ Code invalide (somme de contrôle incorrecte)') + '</b>' +
+        '<div>Élève : <b>' + esc(d.prenom) + '</b> · ' + esc(d.classe) + ' · unité ' + esc(d.tag) + '</div>' +
+        '<div>Moyenne des meilleurs scores : <b>' + esc(d.avg) + ' %</b> · généré le ' + esc(d.date.slice(0, 2) + '/' + d.date.slice(2)) + '</div><ul class="rev">' + list.join('') + '</ul></div>';
+    };
+    document.getElementById('cBack').onclick = function () { S.started ? screenMenu() : screenWelcome(); };
+    var rb = document.getElementById('cReset');
+    rb.onclick = function () {
+      if (rb.getAttribute('data-sure') !== '1') { rb.setAttribute('data-sure', '1'); rb.textContent = 'Confirmer l’effacement'; return; }
+      S = { prenom: '', classe: G.classe || '5LM3', mods: {}, started: false }; save(); screenWelcome();
+    };
+  }
+
+  /* ---------- démarrage ---------- */
+  load();
+  window.__pasaporte = { getQ: function () { return Q; }, checkTyped: checkTyped, checkTiles: checkTiles, norm: norm, G: G, makeCode: makeCode, decodeCode: decodeCode, buildModule: buildModule, buildFinal: buildFinal };
+  if (S.started) screenMenu(); else screenWelcome();
+})();
+
+</script></body></html>
